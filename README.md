@@ -20,5 +20,5 @@ Kerangka saja (27 Des 2026). Belum ada kode fitur.
 
 - Statis murni (HTML/CSS/JS, ES modules), tanpa backend. Vite vanilla hanya bila perlu.
 - LLM memakai API key milik pengunjung, diisi di halaman pengaturan; tidak pernah disimpan di repo.
-- Deploy: Cloudflare Pages (1 project), disambungkan ke GitHub oleh pemilik repo.
+- Deploy: Cloudflare Workers static assets (`wrangler.jsonc`, aset dari `src/`), 1 Worker `tax-portal-agentic`, disambungkan ke GitHub oleh pemilik repo. Lokal: `npx wrangler dev`.
 - Tenggat lomba: 11 Jan 2027 23:00 WIB.

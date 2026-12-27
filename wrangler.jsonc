@@ -1,0 +1,11 @@
+// Cloudflare Workers, static assets saja (belum ada worker script).
+// "name" harus sama dengan nama project Worker di dashboard (Workers Builds).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tax-portal-agentic",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./src",
+    "not_found_handling": "404-page"
+  }
+}
