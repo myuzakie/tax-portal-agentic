@@ -1,0 +1,30 @@
+/* Type scale: shadcn-typography components translated to plain CSS (Tailwind default values).
+   Opt in per element with a class. Rules live in AGENTS.md, section "Typography". */
+@font-face { font-family: "Jakarta"; src: url("../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --muted-foreground: #5f6588; --muted: #f0f1f5; }
+
+.h1, .h2, .h3, .h4 { scroll-margin-top: 5rem; letter-spacing: -0.025em; }
+.h1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 800; text-wrap: balance; }
+.h2 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; padding-bottom: .5rem; border-bottom: 1px solid #e2e4ea; }
+.h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+.h4 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.p { line-height: 1.75rem; }
+.p:not(:first-child) { margin-top: 1.5rem; }
+.lead { font-size: 1.25rem; line-height: 1.75rem; color: var(--muted-foreground); }
+.large { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.small { font-size: .875rem; line-height: 1; font-weight: 500; }
+.muted { font-size: .875rem; line-height: 1.25rem; color: var(--muted-foreground); }
+.code, .pre { border-radius: .25rem; background: var(--muted); font-family: ui-monospace, monospace; font-size: .875rem; font-weight: 600; }
+.code { padding: .2rem .3rem; }
+.pre { padding: 1rem; overflow-x: auto; }
+.list { list-style: disc; margin: 1.5rem 0 1.5rem 1.5rem; }
+.list > li { margin-top: .5rem; }
+.quote { margin-top: 1.5rem; border-left: 2px solid #e2e4ea; padding-left: 1.5rem; font-style: italic; }
+.table-wrap { width: 100%; margin-block: 1.5rem; overflow-y: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table tr { border-top: 1px solid #e2e4ea; }
+.table tr:nth-child(even) { background: var(--muted); }
+.table th, .table td { border: 1px solid #e2e4ea; padding: .5rem 1rem; text-align: left; }
+.table th { font-weight: 700; }
+.table [align="center"] { text-align: center; }
+.table [align="right"] { text-align: right; }
