@@ -86,7 +86,7 @@
     <p class="muted" id="belum" role="status">Fitur ini belum dibuat.</p>
 
     <main class="shell">
-      <section class="card hero">
+      <section class="card hero" data-agent-target="beranda">
         <div>
           <p class="small">Selamat datang, <strong>Budi Rekaan</strong>.</p>
           <h1 class="h1"><span>PajakKu</span> siap membantu mengisi SPT Anda.</h1>
@@ -166,8 +166,8 @@
             <table class="table muted">
               <thead><tr><th scope="col">Nomor</th><th scope="col">Nama dokumen</th><th scope="col">Tanggal</th><th scope="col">Status</th></tr></thead>
               <tbody>
-                <tr><td>BPA1-2026-001</td><td>Bukti Potong A1 — PT Contoh Lama</td><td>30 Jun 2026</td><td>Tersedia</td></tr>
-                <tr><td>BPA1-2026-002</td><td>Bukti Potong A1 — PT Contoh Baru</td><td>31 Des 2026</td><td>Tersedia</td></tr>
+                <tr data-agent-target="dok-a1-lama"><td>BPA1-2026-001</td><td>Bukti Potong A1 — PT Contoh Lama</td><td>30 Jun 2026</td><td>Tersedia</td></tr>
+                <tr data-agent-target="dok-a1-baru"><td>BPA1-2026-002</td><td>Bukti Potong A1 — PT Contoh Baru</td><td>31 Des 2026</td><td>Tersedia</td></tr>
                 <tr><td>SKT-DEMO-014</td><td>Surat Keterangan Terdaftar (contoh)</td><td>12 Jan 2026</td><td>Tersedia</td></tr>
                 <tr><td>SPT-2025-DRAF</td><td>Draf SPT Tahunan 2025</td><td>20 Mar 2026</td><td>Draf</td></tr>
               </tbody>
@@ -204,5 +204,6 @@
     </footer>
   </div>
   <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="agent/main.js"></script>
 </body>
 </html>

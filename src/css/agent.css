@@ -1,0 +1,51 @@
+/* Agent layer, loaded by agent/main.js. Every class starts with agent- so the dashboard is unaffected. */
+:root { --agent-width: 380px; --agent-sheet: 46vh; }
+[class*="agent-"][hidden] { display: none; }
+.agent-launcher, .agent-panel button { font-family: inherit; border: 1px solid #e2e4ea; border-radius: 10px; padding: 11px 14px; background: #fff; color: #1b2559; cursor: pointer; }
+.agent-panel button:hover:not(:disabled) { border-color: #1a4bff; }
+.agent-panel button:disabled { opacity: .5; cursor: default; }
+.agent-launcher:focus-visible, .agent-panel :focus-visible { outline: 2px solid #1a4bff; outline-offset: 1px; }
+.agent-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 10; padding: 14px 20px; border: 0; border-radius: 999px; background: #1b2559; color: #fff; box-shadow: 0 10px 30px rgb(20 30 70 / .3); }
+.agent-panel { position: fixed; inset: 0 0 0 auto; z-index: 10; display: flex; flex-direction: column; gap: 12px; width: var(--agent-width); padding: 16px; background: #fff; border-left: 1px solid #e2e4ea; box-shadow: -10px 0 30px rgb(20 30 70 / .12); }
+.agent-panel header { display: flex; justify-content: space-between; align-items: start; padding-bottom: 12px; border-bottom: 1px solid #eceef2; }
+.agent-panel .agent-close { width: 36px; height: 36px; padding: 0; font-size: 22px; }
+.agent-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.agent-log > * { flex: none; }
+.agent-msg { align-self: start; max-width: 90%; padding: 10px 12px; border-radius: 12px; background: #f0f1f5; color: #1b2559; overflow-wrap: anywhere; }
+.agent-msg.user { align-self: end; background: #1b2559; color: #fff; }
+.agent-steps { list-style: none; padding: 4px; display: grid; gap: 8px; }
+.agent-steps li { display: flex; align-items: center; gap: 10px; }
+.agent-steps li::before { content: ""; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid #c5c9da; border-radius: 50%; }
+.agent-steps li[aria-current], .agent-steps li.done { color: #1b2559; }
+.agent-steps li[aria-current]::before { border-color: #ffc933; background: #fff5d6; }
+.agent-steps li.done::before { content: "✓"; border-color: #1b2559; background: #1b2559; color: #fff; }
+.agent-summary { display: grid; gap: 10px; padding: 14px; border: 1px solid #ffc933; border-radius: 14px; background: #fff5d6; color: #1b2559; }
+.agent-summary .muted { color: inherit; }
+.agent-rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid rgb(27 37 89 / .12); }
+.agent-rows dd { color: #1b2559; text-align: right; font-variant-numeric: tabular-nums; }
+.agent-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.agent-panel .agent-stop { border-color: #b3261e; color: #b3261e; }
+.agent-panel form { display: flex; gap: 8px; }
+.agent-panel form input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #c5c9da; border-radius: 10px; font-family: inherit; color: #1b2559; }
+
+.agent-card { position: relative; width: fit-content; max-width: min(520px, 100%); margin: 20px 0 14px; padding: 12px 14px; border-radius: 12px; background: #1b2559; color: #fff; scroll-margin-top: 20px; }
+.agent-card::after { content: ""; position: absolute; left: 24px; bottom: -6px; width: 12px; height: 12px; rotate: 45deg; background: inherit; }
+.agent-card + * { margin-top: 0; }
+.agent-highlight { outline: 3px solid #ffc933; outline-offset: 2px; scroll-margin-block: 20px; }
+
+.agent-slip { margin-top: 20px; padding: 18px 20px; border: 1px solid #e2e4ea; border-radius: 14px; }
+.agent-slip .table-wrap { margin-block: 10px 0; }
+.agent-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
+.agent-form > div { display: grid; gap: 8px; align-content: start; }
+.agent-form input { width: 100%; padding: 10px 12px; border: 1px solid #c5c9da; border-radius: 10px; background: #fafbfc; color: #1b2559; font-family: inherit; }
+
+/* Make room for the panel only on the pages the agent works on; the home view stays as it is. */
+@media (min-width: 1101px) {
+  .agent-open .detail { margin-right: calc(var(--agent-width) - 2vw); }
+}
+/* Narrow screens: a bottom sheet, so the page stays visible while the agent works. */
+@media (max-width: 1100px) {
+  .agent-panel { inset: auto 0 0 0; width: auto; height: var(--agent-sheet); border-left: 0; border-top: 1px solid #e2e4ea; }
+  body.agent-open { padding-bottom: var(--agent-sheet); }
+  .agent-open .agent-highlight { scroll-margin-bottom: var(--agent-sheet); }
+}

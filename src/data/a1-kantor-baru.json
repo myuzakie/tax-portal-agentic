@@ -1,0 +1,13 @@
+{
+  "nomor": "BPA1-2026-002",
+  "pemberi_kerja": "PT Contoh Baru",
+  "masa_perolehan": { "awal": "Juli 2026", "akhir": "Desember 2026" },
+  "bruto": 90000000,
+  "biaya_jabatan": 3000000,
+  "neto": 87000000,
+  "neto_masa_sebelumnya": 0,
+  "ptkp": 54000000,
+  "pkp": 33000000,
+  "pph21_terutang": 1650000,
+  "pph21_dipotong": 1650000
+}
