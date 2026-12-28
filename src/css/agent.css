@@ -23,6 +23,11 @@
 .agent-summary .muted { color: inherit; }
 .agent-rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid rgb(27 37 89 / .12); }
 .agent-rows dd { color: #1b2559; text-align: right; font-variant-numeric: tabular-nums; }
+.agent-focus-row { display: flex; justify-content: space-between; align-items: center; min-height: 38px; }
+.agent-focus-row label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.agent-focus-row input { appearance: none; width: 36px; height: 20px; border-radius: 10px; background: radial-gradient(circle at 10px, #fff 7px, #747a99 7.5px); cursor: pointer; }
+.agent-focus-row input:checked { background: radial-gradient(circle at 26px, #fff 7px, #1b2559 7.5px); }
+body:not(.agent-focus) .agent-unfocus { display: none; }
 .agent-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .agent-panel .agent-stop { border-color: #b3261e; color: #b3261e; }
 .agent-panel form { display: flex; gap: 8px; }
@@ -38,6 +43,19 @@
 .agent-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
 .agent-form > div { display: grid; gap: 8px; align-content: start; }
 .agent-form input { width: 100%; padding: 10px 12px; border: 1px solid #c5c9da; border-radius: 10px; background: #fafbfc; color: #1b2559; font-family: inherit; }
+
+/* Focus mode. Chrome that holds a step target stays visible. The footer keeps its space, so the scroll position holds. */
+@media (prefers-reduced-motion: no-preference) {
+  .top, .side, footer, .services { transition: opacity .3s, transform .3s, visibility .3s, margin-bottom .3s; }
+  .detail { transition: grid-template-columns .3s, column-gap .3s; }
+}
+.agent-focus :is(.top, .side, footer, .services):not([data-agent-target], :has([data-agent-target])) { opacity: 0; visibility: hidden; transform: translateY(-12px); }
+/* 14px is the .shell and .detail gap. */
+.agent-focus :is(.top, .side):not([data-agent-target], :has([data-agent-target])) { margin-bottom: calc(-14px - var(--agent-chrome-height, 0px)); }
+@media (min-width: 861px) {
+  .side { width: 280px; }
+  .agent-focus .detail:not(:has(.side[data-agent-target], .side [data-agent-target])) { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }
+}
 
 /* Make room for the panel only on the pages the agent works on; the home view stays as it is. */
 @media (min-width: 1101px) {

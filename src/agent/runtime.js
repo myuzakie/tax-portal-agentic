@@ -1,6 +1,6 @@
 // Runs a list of steps { aksi, argumen, label? }, from a fixed scenario now and from /api/chat later.
 import { ACTIONS } from './actions.js';
-import { clearHighlight, hideCard } from './overlay.js';
+import { clearHighlight, exitFocus, hideCard } from './overlay.js';
 
 // Checks the whole list first, so a bad list from an LLM never runs halfway.
 export function validateSteps(steps) {
@@ -16,8 +16,8 @@ export function validateSteps(steps) {
 
 // Resolves true when finished, false when stopped through the signal; throws when a step fails.
 export async function runSteps(steps, { signal, onStart = () => {}, onDone = () => {} }) {
-  validateSteps(steps);
   try {
+    validateSteps(steps);
     for (const [i, { aksi, argumen }] of steps.entries()) {
       signal.throwIfAborted();
       if (aksi !== 'wait') hideCard();
@@ -33,5 +33,6 @@ export async function runSteps(steps, { signal, onStart = () => {}, onDone = () 
   } finally {
     hideCard();
     clearHighlight();
+    exitFocus();
   }
 }

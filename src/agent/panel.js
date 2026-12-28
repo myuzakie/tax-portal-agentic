@@ -1,7 +1,17 @@
 import { el } from './dom.js';
+import { enterFocus, exitFocus } from './overlay.js';
 import { runSteps } from './runtime.js';
 
 const CHIPS = [['Saya pindah kerja tahun ini', '/pindah-kerja'], ['Cek A1 saya', '/cek-a1']];
+
+const FOCUS_KEY = 'pajakku-mode-fokus';
+// Storage access throws when the visitor blocks site data; focus mode then stays on its default.
+function savedFocus() {
+  try { return localStorage.getItem(FOCUS_KEY) !== 'mati'; } catch { return true; }
+}
+function saveFocus(isOn) {
+  try { localStorage.setItem(FOCUS_KEY, isOn ? 'nyala' : 'mati'); } catch { /* not remembered */ }
+}
 
 export function mountPanel({ scenarios, reset }) {
   const commands = Object.keys(scenarios);
@@ -11,6 +21,10 @@ export function mountPanel({ scenarios, reset }) {
   const close = el('button', { type: 'button', className: 'agent-close', ariaLabel: 'Tutup Asisten Pajak' }, '×');
   const log = el('div', { className: 'agent-log', tabIndex: 0, ariaLabel: 'Riwayat percakapan' });
   log.setAttribute('role', 'log');
+  const focusSwitch = el('input', { type: 'checkbox', checked: savedFocus() });
+  focusSwitch.setAttribute('role', 'switch');
+  const unfocus = el('button', { type: 'button', className: 'agent-unfocus small' }, 'Keluar fokus');
+  const focusRow = el('div', { className: 'agent-focus-row' }, el('label', { className: 'small' }, focusSwitch, 'Mode fokus'), unfocus);
   const chips = el('div', { className: 'agent-chips' });
   const stop = el('button', { type: 'button', className: 'agent-stop small', hidden: true }, 'Berhenti');
   const input = el('input', { className: 'muted', placeholder: commands[0] ?? '', ariaLabel: 'Pesan untuk Asisten Pajak', autocomplete: 'off' });
@@ -19,7 +33,7 @@ export function mountPanel({ scenarios, reset }) {
     el('header', {},
       el('div', {}, el('h2', { className: 'large' }, 'Asisten Pajak'), el('p', { className: 'muted' }, 'Demo hackathon, bukan situs DJP')),
       close),
-    log, chips, stop, form);
+    log, focusRow, chips, stop, form);
   document.body.append(launcher, panel);
 
   function add(node) {
@@ -68,6 +82,7 @@ export function mountPanel({ scenarios, reset }) {
     for (const chip of chips.children) chip.disabled = true;
     reset();
     const list = stepList(langkah);
+    if (focusSwitch.checked) enterFocus();
     try {
       const finished = await runSteps(langkah, { signal: running.signal, ...list });
       if (!finished) say('Dihentikan. Anda bisa mulai lagi kapan saja.');
@@ -101,6 +116,8 @@ export function mountPanel({ scenarios, reset }) {
   launcher.addEventListener('click', () => toggle(true));
   close.addEventListener('click', () => toggle(false));
   panel.addEventListener('keydown', (event) => { if (event.key === 'Escape') toggle(false); });
+  focusSwitch.addEventListener('change', () => saveFocus(focusSwitch.checked));
+  unfocus.addEventListener('click', () => { exitFocus(); stop.focus(); });
   stop.addEventListener('click', () => running?.abort());
   form.addEventListener('submit', (event) => {
     event.preventDefault();

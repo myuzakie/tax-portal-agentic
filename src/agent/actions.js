@@ -36,6 +36,12 @@ function fillField({ id, nilai }) {
   overlay.highlight(field);
   field.value = typeof nilai === 'number' ? rupiah(nilai) : nilai;
 }
+function enterFocus() {
+  overlay.enterFocus();
+}
+function exitFocus() {
+  overlay.exitFocus();
+}
 function wait({ ms }, signal) {
   return new Promise((resolve, reject) => {
     signal.throwIfAborted();
@@ -52,5 +58,7 @@ export const ACTIONS = {
   hideCard: { run: hideCard, args: {}, pause: 0 },
   highlight: { run: highlight, args: { target: isText }, pause: 700 },
   fillField: { run: fillField, args: { id: isText, nilai: isValue }, pause: 700 },
+  enterFocus: { run: enterFocus, args: {}, pause: 300 },
+  exitFocus: { run: exitFocus, args: {}, pause: 300 },
   wait: { run: wait, args: { ms: isDelay }, pause: 0 },
 };
